@@ -1,0 +1,40 @@
+<h2>Employees</h2>
+
+<div class="toolbar">
+  <a routerLink="/employees/new" class="btn primary">Add Employee</a>
+
+  <label class="file">
+    <input type="file" (change)="onFile($event)" />
+    <span>Import CSV/JSON</span>
+  </label>
+
+  <button class="btn" (click)="exportCsv()">Export CSV</button>
+</div>
+
+<p class="msg" *ngIf="msg">{{ msg }}</p>
+<p *ngIf="loading">Loading...</p>
+
+<table *ngIf="!loading" class="table">
+  <thead>
+    <tr>
+      <th>First</th>
+      <th>Last</th>
+      <th>Email</th>
+      <th>Dept</th>
+      <th>Salary</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let e of data">
+      <td>{{ e.firstName }}</td>
+      <td>{{ e.lastName }}</td>
+      <td>{{ e.email }}</td>
+      <td>{{ e.department }}</td>
+      <td>{{ e.salary | number:'1.0-0' }}</td>
+      <td>
+        <button class="link danger" (click)="remove(e.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

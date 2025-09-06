@@ -1,0 +1,45 @@
+<h2>New Employee</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label>
+    <span>First Name</span>
+    <input formControlName="firstName" />
+  </label>
+
+  <label>
+    <span>Last Name</span>
+    <input formControlName="lastName" />
+  </label>
+
+  <label>
+    <span>Email</span>
+    <input formControlName="email" type="email" />
+  </label>
+
+  <label>
+    <span>Department</span>
+    <input formControlName="department" />
+  </label>
+
+  <label>
+    <span>Salary</span>
+    <input formControlName="salary" type="number" />
+  </label>
+
+  <label>
+    <span>Hire Date</span>
+    <input formControlName="hireDate" type="date" />
+  </label>
+
+  <label class="row">
+    <input formControlName="isActive" type="checkbox" />
+    <span>Active</span>
+  </label>
+
+  <div class="actions">
+    <button type="submit" [disabled]="saving">Create</button>
+    <a routerLink="/">Cancel</a>
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+</form>

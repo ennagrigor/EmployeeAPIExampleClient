@@ -1,0 +1,5 @@
+.form { display: grid; gap: 10px; max-width: 420px; }
+label { display: grid; gap: 4px; }
+label.row { display: inline-flex; align-items: center; gap: 8px; }
+.actions { display: flex; gap: 10px; margin-top: 8px; }
+.error { color: #d32f2f; }
